@@ -21,8 +21,6 @@ import org.frameworkset.tran.plugin.db.input.DBInputConfig;
 import org.frameworkset.tran.plugin.db.output.DBOutputConfig;
 
 /**
- * <p>Description: </p>
- * <p></p>
  *
  * @author biaoping.yin
  * @Date 2025/3/23
@@ -42,7 +40,7 @@ public class DataSynJob {
 		DBInputConfig dbInputConfig = new DBInputConfig();
 		dbInputConfig.setDbName("clickhousedm")
 				.setDbDriver("com.github.housepower.jdbc.ClickHouseDriver") //数据库驱动程序，必须导入相关数据库的驱动jar包
-				.setDbUrl("jdbc:clickhouse://101.131.6.4:29000,101.131.6.7:29000,101.131.6.6:29000/visualops?b.enableBalance=true&b.balance=roundbin")
+				.setDbUrl("jdbc:clickhouse://100.130.60.4:29000,100.130.60.7:29000,100.130.60.6:29000/visops?b.enableBalance=true&b.balance=roundbin")
 				.setDbUser("default")
 				.setDbPassword("123456")
 				.setValidateSQL("select 1")

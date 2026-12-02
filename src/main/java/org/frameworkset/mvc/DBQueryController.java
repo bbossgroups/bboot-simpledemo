@@ -22,6 +22,8 @@ import java.util.List;
 import java.util.Map;
 
 import com.frameworkset.common.poolman.SQLExecutor;
+import com.frameworkset.common.poolman.util.DBOptions;
+import com.frameworkset.util.ListInfo;
 import com.frameworkset.util.SimpleStringUtil;
 import org.frameworkset.util.annotations.ResponseBody;
 import org.slf4j.Logger;
@@ -39,6 +41,10 @@ import org.slf4j.LoggerFactory;
  */
 public class DBQueryController {
     private static Logger logger = LoggerFactory.getLogger(DBQueryController.class);
+	
+	public @ResponseBody String submit(){
+		return "success";
+	}
     public @ResponseBody List<Map> queryData(String sql){
         if(SimpleStringUtil.isEmpty(sql)){
             return new ArrayList<>();
@@ -46,7 +52,12 @@ public class DBQueryController {
         List<Map> datas = null;
         try {
 			logger.info("Clickhouse data query :");
-            datas = SQLExecutor.queryListWithDBName(Map.class, "clickhousedm",sql);
+            DBOptions dbOptions = new DBOptions();
+            dbOptions.setMaxRows(100000);//指定返回的最大记录数
+            datas = SQLExecutor.queryListWithDBName(dbOptions,Map.class, "clickhousedm",sql);
+
+
+            ListInfo listInfo = SQLExecutor.queryListInfoWithDBName(Map.class, "clickhousedm",sql,0L,100);
 
         } catch (SQLException e) {
             logger.error("execute sql failed:"+sql,e);

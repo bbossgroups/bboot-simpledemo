@@ -1,6 +1,6 @@
 <properties>
  
-	<property name="/visualops/channelfullview/*.api"	 
+	<property name="/visualops/channelfullview/*.api,/sms/v1/*.api"	 
 			  class="org.frameworkset.mvc.DBQueryController">
 	</property>
  

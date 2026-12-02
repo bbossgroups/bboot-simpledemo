@@ -27,7 +27,6 @@ import java.util.Map;
 
 /**
  * <p>Description: 终端报文web配置管理工程</p>
- * <p></p>
  * <p>Copyright (c) 2018</p>
  * @Date 2019/4/8 10:42
  * @author biaoping.yin
@@ -46,7 +45,7 @@ public class InitLifeCycleEventListener implements IocLifeCycleEventListener {
         DBConf tempConf = new DBConf();
         tempConf.setPoolname("clickhousedm");//数据源名称  
         tempConf.setDriver("com.github.housepower.jdbc.ClickHouseDriver");//clickhouse驱动  
-        tempConf.setJdbcurl("jdbc:clickhouse://101.131.6.4:29000,101.131.6.7:29000,101.131.6.6:29000/visualops?b.enableBalance=true&b.balance=roundbin");
+        tempConf.setJdbcurl("jdbc:clickhouse://100.130.60.4:29000,100.130.60.7:29000,100.130.60.6:29000/vislops?b.enableBalance=true&b.balance=roundbin");
         //数据库账号和口令  
         tempConf.setUsername("default");
         tempConf.setPassword("123456");
@@ -58,13 +57,16 @@ public class InitLifeCycleEventListener implements IocLifeCycleEventListener {
         tempConf.setMaximumSize(5);
         tempConf.setUsepool(true);
         tempConf.setShowsql(true);
+        tempConf.setTimeBetweenEvictionRunsMillis(36000);
+        tempConf.setNumTestsPerEvictionRun(6);
+        tempConf.setMinEvictableIdleTimeMilli(6000);
         tempConf.setQueryfetchsize(1000);
         SQLManager.startPool(tempConf);
 		
 		tempConf = new DBConf();
 		tempConf.setPoolname("test_dify");//数据源名称  
 		tempConf.setDriver("com.mysql.cj.jdbc.Driver");//clickhouse驱动  
-		tempConf.setJdbcurl("jdbc:mysql://101.131.6.127:3306/test_dify?useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true");
+		tempConf.setJdbcurl("jdbc:mysql://100.130.60.127:3306/test_dify?useUnicode=true&characterEncoding=utf-8&useSSL=false&rewriteBatchedStatements=true");
 		//数据库账号和口令  
 		tempConf.setUsername("root");
 		tempConf.setPassword("passwd");
@@ -76,6 +78,9 @@ public class InitLifeCycleEventListener implements IocLifeCycleEventListener {
 		tempConf.setMaximumSize(5);
 		tempConf.setUsepool(true);
 		tempConf.setShowsql(true);
+        tempConf.setTimeBetweenEvictionRunsMillis(36000);
+        tempConf.setNumTestsPerEvictionRun(6);
+        tempConf.setMinEvictableIdleTimeMilli(6000);
 		SQLManager.startPool(tempConf);
 
 
